@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chúc mừng sinh nhật Sếp Thu</title>
+<title>Chúc mừng sinh nhật Sếp Thu – 06/12/2026</title>
 <style>
   :root{
     --night:#1d2a3a;
@@ -56,14 +56,14 @@
      background:
        linear-gradient(to top right,#f3e2c2 49.6%,transparent 50%) left/50.5% 100% no-repeat,
        linear-gradient(to top left,#f3e2c2 49.6%,transparent 50%) right/50.5% 100% no-repeat;}
-  .env-flap{position:absolute;left:0;right:0;top:0;height:62%;transform-origin:top;transition:transform .8s ease;z-index:3;
+  .env-flap{position:absolute;left:0;right:0;top:0;height:50%;transform-origin:top;transition:transform .8s ease;z-index:3;
      background:linear-gradient(to bottom,#dcc092,#d1b07c);clip-path:polygon(0 0,100% 0,50% 100%)}
   .envelope.open .env-flap{transform:rotateX(180deg);z-index:0}
-  .seal{position:absolute;left:50%;top:62%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;z-index:4;
+  .seal{position:absolute;left:50%;top:46%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;z-index:4;
      background:radial-gradient(circle at 35% 30%,#d94a3f,#8e1a14);color:#ffe9b0;display:grid;place-items:center;
      font:700 1.6rem Georgia,serif;box-shadow:0 2px 0 #6d120d,inset 0 0 0 4px rgba(255,220,160,.25);transition:opacity .4s, transform .4s}
   .envelope.open .seal{opacity:0;transform:scale(.4)}
-  .env-name{position:absolute;left:0;right:0;bottom:12%;z-index:2;font:italic 1.25rem Georgia,serif;color:#6b4a22}
+  .env-name{position:absolute;left:0;right:0;bottom:8%;line-height:1.3;z-index:2;font:italic 1.25rem Georgia,serif;color:#6b4a22}
   .tap{margin-top:18px;color:#fff;font-size:.95rem;text-shadow:0 1px 3px rgba(0,0,0,.4);animation:blink 1.6s ease-in-out infinite}
   @keyframes blink{50%{opacity:.45}}
 
@@ -83,6 +83,11 @@
     background:linear-gradient(90deg,#e89a0c,#b3261e,#e89a0c);background-size:200% 100%;
     -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
   @keyframes shine{to{background-position:-200% 0}}
+  .sub{text-align:center;font:italic .95rem Georgia,serif;color:var(--muted);margin-top:4px}
+  .env-name small{font-size:.8rem;letter-spacing:.2em;font-style:normal;text-transform:uppercase}
+  .petal{position:absolute;top:-20px;width:12px;height:10px;border-radius:12px 0 12px 0;
+         background:linear-gradient(135deg,#ffd1dc,#f48fb1);opacity:.9;animation:fall linear infinite}
+  @keyframes fall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(80px,110vh) rotate(540deg)}}
   .divider{display:flex;align-items:center;gap:10px;justify-content:center;margin:12px 0 16px;color:#d9b36a}
   .divider::before,.divider::after{content:"";height:1px;width:70px;background:currentColor}
   .message{font:1.06rem/1.75 Georgia,serif;text-align:justify;min-height:9.5em;white-space:pre-line}
@@ -158,11 +163,15 @@
     <path d="M0 260 C180 170 320 220 470 180 S800 120 960 190 1150 170 1200 150 V500 H0Z" fill="#6d7f8f" opacity=".55"/>
     <path d="M0 320 C150 260 300 300 450 260 S760 220 900 270 1100 250 1200 230 V500 H0Z" fill="#3f6150"/>
     <g id="pines"></g>
+    <g id="sakura"></g>
     <path d="M0 400 C200 350 380 390 600 360 S980 340 1200 370 V500 H0Z" fill="#2b4a3c"/>
+    <ellipse cx="760" cy="405" rx="200" ry="15" fill="#8fb0c4" opacity=".8"/>
+    <ellipse cx="760" cy="403" rx="150" ry="5" fill="#fff" opacity=".3"/>
   </svg>
   <div class="mist m1"></div>
   <div class="mist m2"></div>
   <div class="quy-row" id="quyRow"></div>
+  <div id="petals"></div>
 </div>
 
 <canvas id="fx"></canvas>
@@ -177,7 +186,7 @@
       <div class="env-front"></div>
       <div class="env-flap"></div>
       <div class="seal">T</div>
-      <div class="env-name">Kính gửi: Sếp Thu</div>
+      <div class="env-name">Kính gửi: Sếp Thu<br><small>Đà Lạt</small></div>
     </div>
     <div class="tap">Chạm vào phong bì để mở ✉</div>
   </section>
@@ -189,7 +198,8 @@
     <svg class="corner bl" viewBox="0 0 46 46" aria-hidden="true"><path d="M6 40 V14 Q6 6 14 6 H40" fill="none" stroke="#d9b36a" stroke-width="2"/><circle cx="14" cy="14" r="4" fill="#f6c21b"/></svg>
     <svg class="corner br" viewBox="0 0 46 46" aria-hidden="true"><path d="M6 40 V14 Q6 6 14 6 H40" fill="none" stroke="#d9b36a" stroke-width="2"/><circle cx="14" cy="14" r="4" fill="#f6c21b"/></svg>
 
-    <div class="eyebrow">Mùa dã quỳ Đức Trọng · <span id="today"></span></div>
+    <div class="eyebrow">Đà Lạt · 06/12/2026</div>
+    <div class="sub">Kính tặng Giám đốc Chi nhánh NHCSXH tỉnh Lâm Đồng</div>
     <h1>Chúc mừng sinh nhật<span class="name">Sếp Thu</span></h1>
     <div class="divider">✿</div>
 
@@ -217,12 +227,12 @@
       <div class="stamp" id="stamp">ĐÃ THU ĐỦ<small>KHO QUỸ YÊU THƯƠNG</small></div>
       <div class="r-head">
         <b>PHIẾU THU LỜI CHÚC</b>
-        <small>Số: 01/SN-<span id="yearNo"></span> · Liên 1: Giao Sếp giữ trọn đời</small>
+        <small>Số: 06.12/SN-2026 · Liên 1: Giao Sếp giữ trọn đời</small>
       </div>
       <div class="r-meta">
         Người nộp: Tập thể anh chị em PGD Đức Trọng<br>
-        Người nhận: Sếp Thu<br>
-        Lý do: Mừng Sếp thêm một tuổi mới rực rỡ
+        Người nhận: Sếp Thu – Giám đốc Chi nhánh tỉnh Lâm Đồng<br>
+        Lý do: Mừng sinh nhật Sếp, ngày 06/12/2026
       </div>
       <table>
         <thead><tr><th>Khoản mục</th><th class="amt">Số lượng</th></tr></thead>
@@ -240,7 +250,7 @@
       <button class="btn-ghost" id="againBtn">Bắn pháo hoa lần nữa 🎆</button>
       <button class="btn-ghost" id="replayBtn">Xem lại từ đầu ↺</button>
     </div>
-    <div class="footer hidden" id="footer">Tuổi mới bình an – rạng rỡ như dã quỳ tháng Mười Hai!</div>
+    <div class="footer hidden" id="footer">Tuổi mới bình an – rạng rỡ như dã quỳ, ngọt ngào như mai anh đào Đà Lạt!</div>
   </section>
 </main>
 
@@ -249,12 +259,7 @@
   "use strict";
   var $ = function(id){ return document.getElementById(id); };
 
-  /* ---------- Ngày dd/mm/yyyy ---------- */
-  var d = new Date();
-  var pad = function(n){ return (n<10?"0":"")+n; };
-  $("today").textContent = pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear();
-  $("yearNo").textContent = d.getFullYear();
-
+  
   /* ---------- Hoa dã quỳ (SVG) ---------- */
   function quySVG(size){
     var petals = "";
@@ -286,6 +291,24 @@
   }
   document.getElementById("pines").innerHTML = pines;
 
+  /* ---------- Mai anh đào Đà Lạt ---------- */
+  var sk = "";
+  [[150,330],[420,300],[1010,315],[1120,300]].forEach(function(t){
+    var x=t[0], y=t[1];
+    sk += '<path d="M'+x+' '+(y+40)+' L'+x+' '+(y+5)+' M'+x+' '+(y+18)+' L'+(x-14)+' '+(y+4)+' M'+x+' '+(y+14)+' L'+(x+15)+' '+y+'" stroke="#4a3426" stroke-width="3" fill="none"/>';
+    for (var k=0;k<9;k++) sk += '<circle cx="'+(x-22+Math.random()*44)+'" cy="'+(y-12+Math.random()*24)+'" r="'+(9+Math.random()*7)+'" fill="'+(k%2?"#f8bbd0":"#f48fb1")+'" opacity=".9"/>';
+  });
+  document.getElementById("sakura").innerHTML = sk;
+  var pet = document.getElementById("petals");
+  for (var q=0;q<22;q++){
+    var e = document.createElement("div"); e.className="petal";
+    e.style.left = (Math.random()*100)+"%";
+    e.style.animationDuration = (9+Math.random()*9)+"s";
+    e.style.animationDelay = (-Math.random()*18)+"s";
+    e.style.transform = "scale("+(.6+Math.random()*.6)+")";
+    pet.appendChild(e);
+  }
+
   /* ---------- Nến & hoa trên bánh ---------- */
   var candleXs = [70,92,118,140], candles = "";
   candleXs.forEach(function(x,i){
@@ -309,9 +332,9 @@
   /* ---------- Lời chúc (gõ chữ) ---------- */
   var MESSAGE =
     "Kính gửi Sếp Thu,\n" +
-    "Giữa mùa dã quỳ vàng rực khắp các triền đồi Đức Trọng, cả nhà PGD xin gửi đến Sếp lời chúc mừng sinh nhật chân thành nhất.\n" +
-    "Cảm ơn Sếp đã luôn là người \"giữ nhịp\" cho cả tập thể: vững vàng như rừng thông, ấm áp như nắng cao nguyên, và tận tâm với từng đồng vốn chính sách đến tay bà con.\n" +
-    "Chúc Sếp tuổi mới thật nhiều sức khỏe, bình an, gia đình hạnh phúc, công việc hanh thông và luôn giữ mãi nụ cười rạng rỡ!";
+    "Hôm nay, giữa tiết trời se lạnh của Đà Lạt, khi dã quỳ còn vàng rực triền đồi và mai anh đào đã chớm hồng, tập thể PGD Đức Trọng xin kính chúc Sếp một ngày sinh nhật thật ấm áp và ý nghĩa.\n" +
+    "Cảm ơn Sếp đã luôn là người cầm lái vững vàng của Chi nhánh: kiên định như rừng thông, ấm áp như nắng cao nguyên, tận tâm đưa từng đồng vốn chính sách đến với bà con khắp Lâm Đồng.\n" +
+    "Chúc Sếp tuổi mới thật nhiều sức khỏe, bình an, gia đình hạnh phúc, công tác thuận lợi và luôn giữ mãi nụ cười rạng rỡ!";
   var msgEl = $("message"), typing = null;
   function typeMessage(done){
     var idx = 0; msgEl.textContent = "";
@@ -414,7 +437,8 @@
     ["Sức khỏe dồi dào","∞ thùng"],
     ["Bình an, may mắn","∞ bó"],
     ["Gia đình hạnh phúc","100%"],
-    ["Công việc hanh thông","Vượt kế hoạch"],
+    ["Công tác Chi nhánh thuận lợi","Vượt kế hoạch"],
+    ["Phố núi Đà Lạt luôn mộng mơ","Trọn mùa"],
     ["Niềm vui mỗi ngày","365 ngày/năm"],
     ["Lòng kính mến của anh chị em","Không giới hạn"]
   ];
